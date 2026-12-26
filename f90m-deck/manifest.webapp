@@ -1,0 +1,32 @@
+{
+  "name": "F90MDeck",
+  "display": "F90M Deck",
+  "version": "1.0.0",
+  "subtitle": "LAN deck: GIFs, stats and todos",
+  "description": "A keypad-first desk deck for the Jio F90M. Shows the latest GIF dropped from your PC, live PC stats and a shared todo list on your local Wi-Fi network.",
+  "type": "web",
+  "launch_path": "/index.html",
+  "icons": {
+    "56": "/icons/icon-56.png",
+    "84": "/icons/icon-84.png",
+    "112": "/icons/icon-112.png"
+  },
+  "developer": {
+    "name": "Darshan",
+    "url": "https://github.com/darshan-technophile/f90m-deck"
+  },
+  "cursor": false,
+  "categories": [
+    "utilities"
+  ],
+  "theme_color": "#42f5b3",
+  "background_color": "#08111a",
+  "default_locale": "en",
+  "locales": {
+    "en-US": {
+      "name": "F90M Deck",
+      "subtitle": "LAN deck: GIFs, stats and todos",
+      "description": "A keypad-first desk deck for the Jio F90M. Shows the latest GIF dropped from your PC, live PC stats and a shared todo list on your local Wi-Fi network."
+    }
+  }
+}

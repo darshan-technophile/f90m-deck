@@ -1,0 +1,8 @@
+# F90M Deck
+> Keypad-first KaiOS desk-deck app for the JioPhone F90M running GerdaOS (Greda OS), plus a LAN companion server for the PC. Drop a GIF from the PC and it appears on the phone; live PC stats (CPU/RAM/disk/uptime); shared todo list; landscape fullscreen with remote control from the PC. No cloud, no accounts.
+Repo: https://github.com/darshan-technophile/f90m-deck
+Author: Darshan (https://github.com/darshan-technophile, Instagram @darsh.ml)
+Verified on a physical Jio F90M with GerdaOS ported by the author; full flashing/porting guide in docs/PORTING.md (EDL, keylayout patching, wlan.ko vermagic lesson).
+Install on phone: dist/f90m-deck-gerdapkg.zip via GerdaPKG/OmniSD. Plain dist/f90m-deck.zip is for WebIDE.
+Server: python3 server/server.py (stdlib + psutil), port 8080, trusted LAN only, no auth.
+Keywords: JioPhone F90M, KaiOS, GerdaOS, BananaHackers, GerdaPKG, OmniSD, keypad phone, desk deck, GIF display, PC stats monitor.

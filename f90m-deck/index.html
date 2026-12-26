@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#08111a">
+  <title>F90M Desk Deck</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app" data-tab="gif">
+
+    <!-- Top HUD: active server + 3-tab bar -->
+    <header id="hud">
+      <div class="hud-top">
+        <div class="brand"><span class="brand-dot"></span>F90M<span class="brand-dim">/DECK</span></div>
+        <div id="conn" class="conn conn-idle"><i></i><span id="conn-text">LAN</span></div>
+      </div>
+      <div id="server-row" class="server-row" title="SoftLeft: change server URL">
+        <span class="server-label">SRV</span>
+        <span id="server-url" class="server-url">http://192.168.1.100:8080</span>
+      </div>
+      <nav id="tabs" class="tabs" role="tablist" aria-label="Deck views">
+        <button type="button" class="tab" data-tab="stats" role="tab" aria-selected="false">STATS</button>
+        <button type="button" class="tab" data-tab="todo" role="tab" aria-selected="false">TODO</button>
+        <button type="button" class="tab" data-tab="gif" role="tab" aria-selected="true">GIF</button>
+      </nav>
+    </header>
+
+    <main id="stage">
+
+      <!-- PC Stats -->
+      <section id="view-stats" class="view" data-view="stats" aria-label="PC Stats" aria-hidden="true">
+        <div class="stats-head">
+          <div class="stats-title-wrap">
+            <div class="eyebrow">PC TELEMETRY</div>
+            <div id="stats-host" class="stats-host">waiting for server</div>
+          </div>
+          <div id="stats-state" class="live-tag"><i></i><span>IDLE</span></div>
+        </div>
+        <div class="stats-grid">
+          <div class="metric metric-cpu" id="card-cpu" data-stat="cpu">
+            <div class="metric-top"><span class="metric-label">CPU</span><span class="metric-unit">LOAD</span></div>
+            <div class="metric-value"><span id="stat-cpu">--</span><small>%</small></div>
+            <div class="meter"><i id="bar-cpu"></i></div>
+            <div class="metric-sub metric-extra" id="sub-cpu"></div>
+          </div>
+          <div class="metric metric-ram" id="card-ram" data-stat="ram">
+            <div class="metric-top"><span class="metric-label">RAM</span><span class="metric-unit">USED</span></div>
+            <div class="metric-value"><span id="stat-ram">--</span><small>%</small></div>
+            <div class="meter"><i id="bar-ram"></i></div>
+            <div class="metric-sub metric-extra" id="sub-ram"></div>
+          </div>
+          <div class="metric metric-disk" id="card-disk" data-stat="disk">
+            <div class="metric-top"><span class="metric-label">DISK</span><span class="metric-unit">ROOT</span></div>
+            <div class="metric-value"><span id="stat-disk">--</span><small>%</small></div>
+            <div class="meter"><i id="bar-disk"></i></div>
+            <div class="metric-sub metric-extra" id="sub-disk"></div>
+          </div>
+          <div class="metric metric-up" id="card-uptime" data-stat="uptime">
+            <div class="metric-top"><span class="metric-label">UPTIME</span><span class="metric-unit">BOOT</span></div>
+            <div class="metric-value metric-value-sm" id="stat-uptime">--</div>
+            <div class="metric-sub" id="stat-uptime-sub">no sample yet</div>
+          </div>
+        </div>
+        <div class="view-foot">
+          <span id="stats-foot">Press ENTER or SYNC to poll now</span>
+          <span class="foot-tag">4s</span>
+        </div>
+      </section>
+
+      <!-- Todo -->
+      <section id="view-todo" class="view" data-view="todo" aria-label="Todo" aria-hidden="true">
+        <div class="todo-add">
+          <input id="todo-input" type="text" maxlength="80" placeholder="New task..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="New todo">
+          <button id="todo-add-btn" class="add-btn" type="button" aria-label="Add todo">+</button>
+        </div>
+        <div class="todo-meta">
+          <span id="todo-count">0 OPEN / 0 TOTAL</span>
+          <span id="todo-state" class="tiny-state">READY</span>
+        </div>
+        <div id="todo-list" class="todo-list" role="list" aria-label="Todo items"></div>
+      </section>
+
+      <!-- GIF Drop -->
+      <section id="view-gif" class="view" data-view="gif" aria-label="GIF Drop" aria-hidden="true">
+        <div class="gif-head">
+          <div class="gif-headline">
+            <span class="eyebrow">PC DROP LINK</span>
+            <span id="gif-status" class="state-badge">IDLE</span>
+          </div>
+          <a id="drop-link" class="drop-link" href="#" target="_blank" rel="noopener">http://192.168.1.100:8080/</a>
+        </div>
+        <div id="gif-stage" class="gif-stage">
+          <div id="gif-empty" class="gif-empty">
+            <div class="gif-empty-mark">GIF</div>
+            <div class="gif-empty-title">DROP A GIF ON PC</div>
+            <div class="gif-empty-sub">Open the drop link above on your PC. The newest GIF appears here automatically.</div>
+          </div>
+          <img id="gif-view" alt="Latest GIF from the server" hidden>
+        </div>
+        <div class="gif-foot">
+          <button id="local-pick-btn" class="local-btn" type="button">LOCAL GIF</button>
+          <input id="local-gif" class="local-file" type="file" accept="image/gif" tabindex="-1" aria-label="Pick a local GIF">
+          <span id="gif-name" class="gif-name">NO GIF YET</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Softkey bar -->
+    <footer id="softbar">
+      <button id="key-left" class="soft soft-left" type="button">URL</button>
+      <button id="key-center" class="soft soft-center" type="button">RELOAD</button>
+      <button id="key-right" class="soft soft-right" type="button">SYNC</button>
+    </footer>
+
+    <!-- Server URL dialog (sits above HUD/stage, below softkey bar) -->
+    <div id="url-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="url-title">
+      <div class="modal-card">
+        <div class="eyebrow">CONNECTION</div>
+        <h2 id="url-title">SERVER URL</h2>
+        <p class="modal-desc">Enter the IP and port shown by the companion server on your PC.</p>
+        <input id="url-input" type="text" inputmode="url" maxlength="120" placeholder="http://192.168.1.50:8080" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="url-error">
+        <div id="url-error" class="modal-error" role="alert"></div>
+        <div class="modal-hint">Example: http://192.168.1.50:8080</div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
