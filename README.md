@@ -8,12 +8,8 @@ uptime). Share a todo list between PC and phone. Flip the phone into
 landscape fullscreen — remotely, from the PC. Everything runs on your
 local Wi-Fi: no cloud, no accounts, no build step.
 
-> **Verified on real hardware.** F90M Deck runs on a physical Jio F90M
-> with GerdaOS ported to it by the author — see
-> [docs/PORTING.md](docs/PORTING.md) for the full flashing/porting
-> guide (EDL, `boot.img` roulette, stock keylayout rescue, and why
-> Wi-Fi died on the Nokia 8110 port). The deck was the reward at the
-> end of the port.
+> **Verified on real hardware.** F90M Deck runs on a physical Jio F90M (running Gerda os)
+
 
 **Repo:** https://github.com/darshan-technophile/f90m-deck
 **Author:** [Darshan](https://github.com/darshan-technophile) ·
