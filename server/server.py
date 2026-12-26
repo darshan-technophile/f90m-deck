@@ -727,6 +727,13 @@ code{padding:2px 5px;background:#07121b;border:1px solid #1c3447;color:#9de7d0;o
 .meta-grid strong{display:block;color:#d9ecf5;font:600 12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .page-foot{margin-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;color:#5f7f93;font-size:12px}
 .page-foot code{font-size:11px;padding:1px 5px}
+.credit{margin-top:22px;padding-top:18px;border-top:1px solid rgba(40,74,96,.65);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.credit-name{color:#a9c6d6;font-size:13px}
+.credit-name b{color:#e9f6fb}
+.socials{display:flex;gap:10px}
+.socials a{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line2);border-radius:10px;background:#08131c;color:#a9c6d6;transition:border-color .15s,color .15s,background .15s}
+.socials a:hover{border-color:var(--mint);color:var(--mint);background:rgba(66,245,179,.08)}
+.socials svg{width:18px;height:18px;fill:currentColor}
 .grid-controls{margin-top:18px}
 .panel-note{margin:-4px 0 14px;color:var(--muted);font-size:13px;line-height:1.5}
 .panel-note kbd{font-size:10px}
@@ -1063,6 +1070,15 @@ def render_upload_page(
   <footer class="page-foot">
     <span>JSON API: <code>/api/latest</code> <code>/api/stats</code> <code>/api/todos</code> <code>/api/display</code></span>
     <span>Server URL for the phone: <code>{esc(lan_url)}</code></span>
+  </footer>
+  <footer class="credit">
+    <span class="credit-name">Built by <b>Darshan Saravanan</b></span>
+    <nav class="socials" aria-label="Darshan on social media">
+      <a href="https://www.instagram.com/darsh.ml/" target="_blank" rel="noopener" aria-label="Instagram @darsh.ml" title="Instagram @darsh.ml"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2M12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0m0 5.9A6.1 6.1 0 1 0 18.1 12 6.1 6.1 0 0 0 12 5.9m0 10.1A4 4 0 1 1 16 12a4 4 0 0 1-4 4m7.8-10.4a1.4 1.4 0 1 1-2.9 0 1.4 1.4 0 0 1 2.9 0"/></svg></a>
+      <a href="https://github.com/darshan-technophile" target="_blank" rel="noopener" aria-label="GitHub darshan-technophile" title="GitHub darshan-technophile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5"/></svg></a>
+      <a href="https://www.linkedin.com/in/darshan-saravanan" target="_blank" rel="noopener" aria-label="LinkedIn Darshan Saravanan" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.4h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1a3.7 3.7 0 0 1 3.3-1.8c3.6 0 4.2 2.3 4.2 5.4v6.2zM5.3 7.4a2 2 0 1 1 0-4.1 2 2 0 0 1 0 4.1M7.1 20.4H3.6V9h3.5v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.5C0 23.2.8 24 1.8 24h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0"/></svg></a>
+      <a href="https://whoisdarshan.vercel.app/" target="_blank" rel="noopener" aria-label="Darshan's portfolio" title="Portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24m7.9 7h-3a15.6 15.6 0 0 0-1.3-3.3A10 10 0 0 1 19.9 7M12 2.1c.8 1 1.9 2.7 2.6 4.9H9.4C10.1 4.8 11.2 3.1 12 2.1M4.1 7a10 10 0 0 1 4.3-3.3A15.6 15.6 0 0 0 7.1 7h-3M2.1 12a9.9 9.9 0 0 1 .5-3h4a17 17 0 0 0 0 6h-4a9.9 9.9 0 0 1-.5-3m2 5h3c.3 1.2.7 2.3 1.3 3.3A10 10 0 0 1 4.1 17M12 21.9c-.8-1-1.9-2.7-2.6-4.9h5.2c-.7 2.2-1.8 3.9-2.6 4.9m3.6-1.6c.6-1 1-2.1 1.3-3.3h3a10 10 0 0 1-4.3 3.3M17.4 15h-3.6a15 15 0 0 1 0-6h3.6a15 15 0 0 1 0 6m4 .4h-4a17 17 0 0 0 0-6h4c.3 1 .5 2 .5 3s-.2 2-.5 3"/></svg></a>
+    </nav>
   </footer>
 </main>
 <script>{UPLOAD_PAGE_JS}</script>
